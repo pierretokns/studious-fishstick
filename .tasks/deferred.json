@@ -1,0 +1,47 @@
+{
+  "deferred_features": [
+    {
+      "name": "AI Enhancement Layer with Workers AI",
+      "prd_reference": "lines 160-164",
+      "reason": "Core search functionality must work first before AI enhancements add value",
+      "estimated_sprint": "Sprint 3",
+      "dependencies": ["F005", "F006", "F004"],
+      "complexity": "high"
+    },
+    {
+      "name": "Advanced Vector Search with Vectorize",
+      "prd_reference": "lines 161-163",
+      "reason": "Basic text search provides immediate value, vector search is optimization",
+      "estimated_sprint": "Sprint 2",
+      "dependencies": ["F006", "F005"],
+      "complexity": "medium"
+    },
+    {
+      "name": "User Authentication and Profiles",
+      "prd_reference": "implied throughout frontend sections",
+      "reason": "Public search access provides core value, authentication can be added later",
+      "estimated_sprint": "Sprint 3",
+      "dependencies": ["F004", "F006"],
+      "complexity": "medium"
+    },
+    {
+      "name": "Paper Management and Bookmarking",
+      "prd_reference": "lines 140-144",
+      "reason": "Search functionality is primary, management features are secondary",
+      "estimated_sprint": "Sprint 4",
+      "dependencies": ["F004", "F003"],
+      "complexity": "low"
+    },
+    {
+      "name": "Mobile Optimization and PWA",
+      "prd_reference": "lines 140-144",
+      "reason": "Desktop-first approach faster to market, mobile can be optimized later",
+      "estimated_sprint": "Sprint 4",
+      "dependencies": ["F004"],
+      "complexity": "medium"
+    }
+  ],
+  "total_deferred": 5,
+  "estimated_additional_sprints": 2,
+  "deferral_strategy": "Core functionality first, optimization and features second"
+}

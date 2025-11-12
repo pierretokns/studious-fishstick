@@ -1,0 +1,164 @@
+{
+  "protection_hooks": {
+    "pre_task": [
+      "Verify task has PRD line number traceability",
+      "Check task scope against MVP features",
+      "Validate required documentation sources exist",
+      "Ensure task doesn't exceed max file changes limit"
+    ],
+    "during_task": [
+      "Monitor for feature creep patterns",
+      "Check for deprecated API usage",
+      "Validate against security best practices",
+      "Ensure medical data compliance (HIPAA considerations)"
+    ],
+    "post_task": [
+      "Verify task delivers exactly what was specified",
+      "Check for unintended side effects",
+      "Validate that no additional features were added",
+      "Ensure task completion criteria are met"
+    ]
+  },
+  "scope_creep_detection": {
+    "max_files_per_task": 5,
+    "max_lines_per_file": 500,
+    "forbidden_keywords": [
+      "authentication",
+      "user profiles",
+      "advanced search",
+      "machine learning",
+      "ai enhancement",
+      "mobile optimization",
+      "progressive web app",
+      "export functionality",
+      "custom algorithms"
+    ],
+    "forbidden_imports": [
+      "*-beta",
+      "*-alpha",
+      "*-rc",
+      "experimental",
+      "unstable"
+    ],
+    "allowed_dependencies": {
+      "production": [
+        "express",
+        "cors",
+        "helmet",
+        "axios",
+        "pg",
+        "redis",
+        "react",
+        "typescript",
+        "@mui/material",
+        "react-hook-form",
+        "vitest"
+      ],
+      "development": [
+        "@types/*",
+        "nodemon",
+        "jest",
+        "supertest",
+        "eslint",
+        "prettier"
+      ]
+    }
+  },
+  "medical_data_compliance": {
+    "phi_detection": true,
+    "data_encryption_required": true,
+    "audit_logging_required": true,
+    "hipaa_considerations": [
+      "No PHI storage without encryption",
+      "All data access must be logged",
+      "Secure API key management",
+      "Input validation for medical data",
+      "Error messages must not leak sensitive data"
+    ],
+    "forbidden_patterns": [
+      "logging raw medical data",
+      "storing API keys in code",
+      "disabling SSL/TLS",
+      "bypassing input validation"
+    ]
+  },
+  "quality_gates": {
+    "test_coverage_minimum": 80,
+    "typescript_strict_mode": true,
+    "eslint_rules_enforced": true,
+    "security_headers_required": [
+      "Content-Security-Policy",
+      "X-Frame-Options",
+      "X-Content-Type-Options",
+      "Referrer-Policy"
+    ],
+    "api_documentation_required": true,
+    "error_handling_required": true
+  },
+  "environment_constraints": {
+    "development": {
+      "max_memory_usage_mb": 512,
+      "allowed_external_apis": [
+        "ncbi.nlm.nih.gov",
+        "clinicaltrials.gov",
+        "fda.gov",
+        "semantic-scholar.org"
+      ],
+      "timeout_seconds": 30
+    },
+    "production": {
+      "max_memory_usage_mb": 128,
+      "cold_start_timeout_ms": 5000,
+      "max_concurrent_requests": 100,
+      "rate_limiting_required": true
+    }
+  },
+  "deployment_restrictions": {
+    "forbidden_regions": [],
+    "required_regions": ["us-east1"],
+    "data_residency_requirements": {
+      "medical_data": "us_only",
+      "cache_data": "global",
+      "user_data": "us_only"
+    },
+    "backup_retention_days": 30,
+    "encryption_at_rest_required": true,
+    "encryption_in_transit_required": true
+  },
+  "external_service_dependencies": {
+    "allowed_services": [
+      "cloudflare-workers",
+      "cloudflare-d1",
+      "cloudflare-kv",
+      "cloudflare-vectorize",
+      "cloudflare-pages",
+      "ncbi-eutils",
+      "clinicaltrials-gov",
+      "semantic-scholar",
+      "github-actions"
+    ],
+    "forbidden_services": [
+      "custom-mcp-implementations",
+      "third-party-medical-apis-without-baa",
+      "unvalidated-medical-sources"
+    ],
+    "api_key_management": {
+      "must_use_environment_variables": true,
+      "rotation_required": true,
+      "no_hardcoding_allowed": true,
+      "audit_key_access": true
+    }
+  },
+  "mcp_service_constraints": {
+    "max_external_mcp_services": 3,
+    "allowed_mcp_repositories": [
+      "Cicatriiz/healthcare-mcp-public",
+      "afrise/academic-search-mcp-server",
+      "tsomerville2/mercmedpub"
+    ],
+    "custom_mcp_development_forbidden": true,
+    "mcp_timeout_seconds": 30,
+    "retry_attempts_max": 3,
+    "fallback_behavior_required": true
+  }
+}

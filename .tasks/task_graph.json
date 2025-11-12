@@ -1,0 +1,1360 @@
+{
+  "tasks": [
+    {
+      "id": "T-CONTAINER-01",
+      "title": "Setup Docker development environment",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F002",
+        "prd_lines": [672, 750],
+        "original_requirement": "Docker Compose configuration with PostgreSQL, Redis, ChromaDB"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Docker Compose configuration",
+          "Environment variable setup",
+          "Development service orchestration"
+        ],
+        "must_not_implement": [
+          "Production deployment",
+          "Advanced monitoring",
+          "Service mesh"
+        ],
+        "out_of_scope_check": "BLOCK if implementing production features"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://docs.docker.com/compose/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "docker-compose": "3.8+",
+          "node": "18-alpine"
+        },
+        "forbidden_patterns": ["production environment variables", "cloud-specific configs"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Docker Compose syntax",
+          "Environment variable patterns",
+          "Port configuration"
+        ],
+        "forbidden_assumptions": [
+          "No defaults assumed for database passwords",
+          "No guessed service dependencies"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY handles Docker setup for local development",
+        "refer_to_other_tasks": {
+          "database_setup": "T-CONTAINER-02",
+          "production_deployment": "T-DEPLOY-01"
+        },
+        "max_file_changes": 5,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M1",
+        "milestone_name": "Container Infrastructure Foundation",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 1
+      }
+    },
+    {
+      "id": "T-CONTAINER-02",
+      "title": "Configure PostgreSQL, Redis, ChromaDB services",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F002",
+        "prd_lines": [750, 850],
+        "original_requirement": "PostgreSQL for metadata, Redis for cache, ChromaDB for vectors"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "PostgreSQL container configuration",
+          "Redis container setup",
+          "ChromaDB container configuration",
+          "Database initialization scripts"
+        ],
+        "must_not_implement": [
+          "Production database migrations",
+          "Backup strategies",
+          "Performance tuning"
+        ],
+        "out_of_scope_check": "BLOCK if implementing production database features"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://hub.docker.com/_/postgres",
+            "version": "15",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://hub.docker.com/_/redis",
+            "version": "7-alpine",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "postgres": "15",
+          "redis": "7-alpine",
+          "chromadb": "latest"
+        },
+        "forbidden_patterns": ["production passwords", "large-scale configurations"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Container image versions",
+          "Volume mount configurations",
+          "Network settings"
+        ],
+        "forbidden_assumptions": [
+          "No assumed database performance characteristics",
+          "No guessed memory requirements"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY configures development database services",
+        "refer_to_other_tasks": {
+          "docker_setup": "T-CONTAINER-01",
+          "database_schema": "T-API-04"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M1",
+        "milestone_name": "Container Infrastructure Foundation",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 1
+      }
+    },
+    {
+      "id": "T-CONTAINER-03",
+      "title": "Cloudflare Containers configuration for MCP services",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F001",
+        "prd_lines": [172, 284],
+        "original_requirement": "Deploy healthcare-mcp, academic-search-mcp, mercmedpub as Cloudflare Containers"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Healthcare MCP Dockerfile",
+          "Academic Search MCP Dockerfile",
+          "MercMedPub Dockerfile",
+          "Cloudflare Container configuration"
+        ],
+        "must_not_implement": [
+          "Custom MCP tool implementations",
+          "Advanced container orchestration",
+          "Multi-region deployments"
+        ],
+        "out_of_scope_check": "BLOCK if implementing custom MCP tools"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://developers.cloudflare.com/workers/configuration/compatibility-dates/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://github.com/Cicatriiz/healthcare-mcp-public",
+            "version": "main",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "node": "18-alpine",
+          "python": "3.11-alpine"
+        },
+        "forbidden_patterns": ["beta container features", "experimental APIs"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "External MCP repository URLs",
+          "Container base images",
+          "Cloudflare Container syntax"
+        ],
+        "forbidden_assumptions": [
+          "No assumed MCP service interfaces",
+          "No guessed API endpoints"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY configures external MCP services as containers",
+        "refer_to_other_tasks": {
+          "container_routing": "T-CONTAINER-04",
+          "mcp_integration": "T-API-02"
+        },
+        "max_file_changes": 6,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M1",
+        "milestone_name": "Container Infrastructure Foundation",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 1
+      }
+    },
+    {
+      "id": "T-CONTAINER-04",
+      "title": "Container routing and service discovery",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F001",
+        "prd_lines": [285, 340],
+        "original_requirement": "Container Router for routing requests to MCP services"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Container Router implementation",
+          "Service-to-service communication",
+          "Health check endpoints",
+          "Error handling for container failures"
+        ],
+        "must_not_implement": [
+          "Advanced load balancing",
+          "Service mesh implementation",
+          "Circuit breakers"
+        ],
+        "out_of_scope_check": "BLOCK if implementing complex service mesh"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://developers.cloudflare.com/workers/learning/how-workers-works/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "cloudflare-workers": "latest"
+        },
+        "forbidden_patterns": ["beta routing features", "experimental networking APIs"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Cloudflare Workers routing patterns",
+          "Container communication protocols",
+          "Error handling best practices"
+        ],
+        "forbidden_assumptions": [
+          "No assumed network topology",
+          "No guessed performance characteristics"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY handles basic container routing and health checks",
+        "refer_to_other_tasks": {
+          "container_config": "T-CONTAINER-03",
+          "api_gateway": "T-API-01"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M1",
+        "milestone_name": "Container Infrastructure Foundation",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 1
+      }
+    },
+    {
+      "id": "T-API-01",
+      "title": "Express.js API gateway foundation",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F003",
+        "prd_lines": [882, 966],
+        "original_requirement": "Express.js API gateway with CORS, request validation, error handling"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Express.js application setup",
+          "CORS middleware configuration",
+          "Request validation middleware",
+          "Error handling middleware",
+          "Health check endpoint"
+        ],
+        "must_not_implement": [
+          "Authentication/authorization",
+          "Rate limiting",
+          "API versioning"
+        ],
+        "out_of_scope_check": "BLOCK if implementing authentication or rate limiting"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://expressjs.com/",
+            "version": "5.1.0",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://github.com/expressjs/cors",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "express": "^5.1.0",
+          "cors": "^2.8.5"
+        },
+        "forbidden_patterns": ["deprecated middleware", "insecurity patterns"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Express.js middleware patterns",
+          "CORS configuration options",
+          "Error handling best practices"
+        ],
+        "forbidden_assumptions": [
+          "No assumed client behavior",
+          "No guessed request patterns"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic Express.js API gateway",
+        "refer_to_other_tasks": {
+          "mcp_service": "T-API-02",
+          "database_setup": "T-API-04"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M2",
+        "milestone_name": "Core Search API",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 2
+      }
+    },
+    {
+      "id": "T-API-02",
+      "title": "MCP tools service integration",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F005",
+        "prd_lines": [1031, 1150],
+        "original_requirement": "Integrate external MCP services with proper error handling"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "MCP service client implementation",
+          "Tool listing endpoint",
+          "Tool execution endpoint",
+          "Error handling for MCP failures"
+        ],
+        "must_not_implement": [
+          "Custom MCP tool implementations",
+          "Advanced tool orchestration",
+          "Tool caching"
+        ],
+        "out_of_scope_check": "BLOCK if implementing custom MCP tools"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://modelcontextprotocol.io/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "@modelcontextprotocol/sdk": "latest"
+        },
+        "forbidden_patterns": ["custom protocol extensions", "undocumented APIs"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "MCP protocol specifications",
+          "External service interfaces",
+          "Error handling patterns"
+        ],
+        "forbidden_assumptions": [
+          "No assumed tool response formats",
+          "No guessed service capabilities"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY integrates external MCP services",
+        "refer_to_other_tasks": {
+          "api_gateway": "T-API-01",
+          "pubmed_fix": "T-API-03"
+        },
+        "max_file_changes": 5,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M2",
+        "milestone_name": "Core Search API",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 2
+      }
+    },
+    {
+      "id": "T-API-03",
+      "title": "PubMed search with proper API key management",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F005",
+        "prd_lines": [1140, 1315],
+        "original_requirement": "Fix PubMed API key issues, implement proper rate limiting"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "PubMed API client with retry logic",
+          "API key environment variable management",
+          "Rate limiting implementation",
+          "Error handling for API failures",
+          "Response parsing and formatting"
+        ],
+        "must_not_implement": [
+          "Custom PubMed scraping",
+          "Advanced search algorithms",
+          "Search result caching"
+        ],
+        "out_of_scope_check": "BLOCK if implementing web scraping or custom search"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://axios-http.com/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "axios": "^1.3.0"
+        },
+        "forbidden_patterns": ["undocumented NCBI APIs", "scraping techniques"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "NCBI E-utilities API documentation",
+          "Rate limiting specifications",
+          "API key usage patterns"
+        ],
+        "forbidden_assumptions": [
+          "No assumed API response formats",
+          "No guessed rate limits"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements official PubMed API integration",
+        "refer_to_other_tasks": {
+          "mcp_service": "T-API-02",
+          "search_orchestration": "T-API-05"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M2",
+        "milestone_name": "Core Search API",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 2
+      }
+    },
+    {
+      "id": "T-API-04",
+      "title": "Database layer (PostgreSQL schema)",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F006",
+        "prd_lines": [804, 880],
+        "original_requirement": "PostgreSQL schema for papers, users, search history"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "PostgreSQL schema design",
+          "Papers table with indexes",
+          "Search history table",
+          "Database connection setup",
+          "Migration scripts"
+        ],
+        "must_not_implement": [
+          "Advanced analytics queries",
+          "Full-text search implementation",
+          "Data archival strategies"
+        ],
+        "out_of_scope_check": "BLOCK if implementing advanced analytics or archival"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://www.postgresql.org/docs/current/",
+            "version": "15",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://node-postgres.com/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "pg": "^8.8.0"
+        },
+        "forbidden_patterns": ["deprecated SQL syntax", "inefficient queries"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "PostgreSQL data types",
+          "Index creation syntax",
+          "Connection pooling patterns"
+        ],
+        "forbidden_assumptions": [
+          "No assumed data volumes",
+          "No guessed query patterns"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic database schema and connection",
+        "refer_to_other_tasks": {
+          "container_setup": "T-CONTAINER-02",
+          "api_gateway": "T-API-01"
+        },
+        "max_file_changes": 5,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M2",
+        "milestone_name": "Core Search API",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 2
+      }
+    },
+    {
+      "id": "T-API-05",
+      "title": "Search orchestration and caching",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F003",
+        "prd_lines": [165, 169],
+        "original_requirement": "Unified search results, relevance ranking, intelligent caching"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Search endpoint implementation",
+          "Multi-source result aggregation",
+          "Basic result ranking",
+          "Redis caching for frequent searches",
+          "Search history tracking"
+        ],
+        "must_not_implement": [
+          "Advanced relevance algorithms",
+          "Machine learning ranking",
+          "Real-time search suggestions"
+        ],
+        "out_of_scope_check": "BLOCK if implementing ML-based ranking or suggestions"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://redis.io/docs/data-types/",
+            "version": "7",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "redis": "^4.6.0"
+        },
+        "forbidden_patterns": ["complex ranking algorithms", "real-time features"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Redis data structures",
+          "Search aggregation patterns",
+          "Caching strategies"
+        ],
+        "forbidden_assumptions": [
+          "No assumed search patterns",
+          "No guessed user behavior"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic search orchestration and caching",
+        "refer_to_other_tasks": {
+          "pubmed_search": "T-API-03",
+          "database_layer": "T-API-04"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M2",
+        "milestone_name": "Core Search API",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 2
+      }
+    },
+    {
+      "id": "T-UI-01",
+      "title": "React frontend foundation with TypeScript",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F004",
+        "prd_lines": [1400, 1500],
+        "original_requirement": "React + TypeScript frontend foundation"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "React + TypeScript project setup",
+          "Vite build configuration",
+          "Basic routing setup",
+          "Material-UI theme configuration",
+          "Development server configuration"
+        ],
+        "must_not_implement": [
+          "Authentication system",
+          "User profile management",
+          "Advanced state management"
+        ],
+        "out_of_scope_check": "BLOCK if implementing authentication or profiles"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://react.dev/",
+            "version": "19.2",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://vitejs.dev/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://mui.com/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "react": "^18.2.0",
+          "typescript": "^5.0.0",
+          "vite": "^4.1.0",
+          "@mui/material": "^5.11.0"
+        },
+        "forbidden_patterns": ["experimental React features", "deprecated patterns"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "React TypeScript patterns",
+          "Vite configuration options",
+          "Material-UI component usage"
+        ],
+        "forbidden_assumptions": [
+          "No assumed user behavior",
+          "No guessed design requirements"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic React foundation",
+        "refer_to_other_tasks": {
+          "search_form": "T-UI-02",
+          "results_display": "T-UI-03"
+        },
+        "max_file_changes": 6,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M3",
+        "milestone_name": "User Interface",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 3
+      }
+    },
+    {
+      "id": "T-UI-02",
+      "title": "Search form and results display components",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F004",
+        "prd_lines": [1550, 1700],
+        "original_requirement": "Search interface with advanced filtering and results visualization"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Search form component with validation",
+          "Results list component",
+          "Paper card component for individual results",
+          "Basic filtering options (source, max results, sort)",
+          "Loading and error states"
+        ],
+        "must_not_implement": [
+          "Advanced search operators",
+          "Search history interface",
+          "Export functionality"
+        ],
+        "out_of_scope_check": "BLOCK if implementing advanced search features or export"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://react-hook-form.com/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://mui.com/components/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "react-hook-form": "^7.43.0",
+          "axios": "^1.3.0"
+        },
+        "forbidden_patterns": ["complex form validation", "advanced visualization"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Form validation patterns",
+          "Material-UI component props",
+          "Data fetching patterns"
+        ],
+        "forbidden_assumptions": [
+          "No assumed user expertise",
+          "No guessed search complexity"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic search form and results",
+        "refer_to_other_tasks": {
+          "react_foundation": "T-UI-01",
+          "api_integration": "T-UI-03"
+        },
+        "max_file_changes": 6,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M3",
+        "milestone_name": "User Interface",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 3
+      }
+    },
+    {
+      "id": "T-UI-03",
+      "title": "API integration and error handling",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F004",
+        "prd_lines": [1716, 1800],
+        "original_requirement": "API integration with proper error handling and loading states"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "API client implementation",
+          "Error boundary components",
+          "Loading state management",
+          "Data fetching hooks",
+          "Response type definitions"
+        ],
+        "must_not_implement": [
+          "Advanced caching strategies",
+          "Real-time data synchronization",
+          "Offline functionality"
+        ],
+        "out_of_scope_check": "BLOCK if implementing advanced caching or offline features"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://axios-http.com/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://react.dev/reference/react",
+            "version": "19.2",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "axios": "^1.3.0",
+          "react-query": "^3.39.0"
+        },
+        "forbidden_patterns": ["deprecated React patterns", "unsafe type assertions"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "React hooks patterns",
+          "Error handling best practices",
+          "TypeScript type definitions"
+        ],
+        "forbidden_assumptions": [
+          "No assumed API reliability",
+          "No guessed error patterns"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic API integration",
+        "refer_to_other_tasks": {
+          "search_components": "T-UI-02",
+          "responsive_design": "T-UI-04"
+        },
+        "max_file_changes": 5,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M3",
+        "milestone_name": "User Interface",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 3
+      }
+    },
+    {
+      "id": "T-UI-04",
+      "title": "Responsive design and basic styling",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F004",
+        "prd_lines": [1850, 1950],
+        "original_requirement": "Responsive design for different screen sizes"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Responsive breakpoints configuration",
+          "Mobile-friendly layout adjustments",
+          "Basic accessibility improvements",
+          "Consistent styling patterns",
+          "Theme customization"
+        ],
+        "must_not_implement": [
+          "Progressive Web App features",
+          "Advanced animations",
+          "Mobile-specific optimizations"
+        ],
+        "out_of_scope_check": "BLOCK if implementing PWA features or advanced animations"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://mui.com/system/typography/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://mui.com/system/responsive/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "@mui/system": "^5.11.0",
+          "@emotion/react": "^11.10.0",
+          "@emotion/styled": "^11.10.0"
+        },
+        "forbidden_patterns": ["fixed breakpoints only", "pixel-perfect designs"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Material-UI responsive patterns",
+          "Accessibility guidelines",
+          "CSS-in-JS patterns"
+        ],
+        "forbidden_assumptions": [
+          "No assumed device types",
+          "No guessed user preferences"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic responsive design",
+        "refer_to_other_tasks": {
+          "api_integration": "T-UI-03",
+          "production_deployment": "T-DEPLOY-03"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M3",
+        "milestone_name": "User Interface",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 3
+      }
+    },
+    {
+      "id": "T-DEPLOY-01",
+      "title": "Cloudflare Workers production setup",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F007",
+        "prd_lines": [480, 585],
+        "original_requirement": "Cloudflare Workers + Containers production deployment"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Wrangler configuration for Workers",
+          "Environment variable management",
+          "D1 database setup",
+          "KV namespace configuration",
+          "Basic deployment scripts"
+        ],
+        "must_not_implement": [
+          "Multi-region deployments",
+          "Advanced monitoring setup",
+          "Custom domain configuration"
+        ],
+        "out_of_scope_check": "BLOCK if implementing advanced deployment features"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://developers.cloudflare.com/workers/wrangler/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://developers.cloudflare.com/d1/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "wrangler": "latest",
+          "@cloudflare/workers-types": "^4.20230307.0"
+        },
+        "forbidden_patterns": ["experimental Workers features", "beta APIs"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Wrangler configuration syntax",
+          "Cloudflare binding patterns",
+          "Deployment workflow"
+        ],
+        "forbidden_assumptions": [
+          "No assumed performance characteristics",
+          "No guessed resource limits"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic Workers production setup",
+        "refer_to_other_tasks": {
+          "container_setup": "T-CONTAINER-03",
+          "d1_migration": "T-DEPLOY-02"
+        },
+        "max_file_changes": 5,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M4",
+        "milestone_name": "Production Readiness",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 4
+      }
+    },
+    {
+      "id": "T-DEPLOY-02",
+      "title": "D1 database migration from PostgreSQL",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F006",
+        "prd_lines": [586, 614],
+        "original_requirement": "D1 database schema for production"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "D1 database schema creation",
+          "Migration scripts from PostgreSQL schema",
+          "Data type conversions",
+          "Basic data seeding",
+          "Connection string configuration"
+        ],
+        "must_not_implement": [
+          "Large-scale data migrations",
+          "Data transformation logic",
+          "Rollback strategies"
+        ],
+        "out_of_scope_check": "BLOCK if implementing complex data transformations"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://developers.cloudflare.com/d1/learning/writing-data/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://www.sqlite.org/docs.html",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "sqlite3": "compatible"
+        },
+        "forbidden_patterns": ["PostgreSQL-specific features", "complex migrations"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "D1 SQL limitations",
+          "SQLite compatibility requirements",
+          "Data type mappings"
+        ],
+        "forbidden_assumptions": [
+          "No assumed data volumes",
+          "No guessed migration complexity"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic D1 schema and migration",
+        "refer_to_other_tasks": {
+          "workers_setup": "T-DEPLOY-01",
+          "database_dev": "T-API-04"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M4",
+        "milestone_name": "Production Readiness",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 4
+      }
+    },
+    {
+      "id": "T-DEPLOY-03",
+      "title": "CI/CD pipeline and deployment scripts",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F007",
+        "prd_lines": [615, 657],
+        "original_requirement": "Automated deployment scripts for production"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "GitHub Actions workflow for CI/CD",
+          "Build and test automation",
+          "Production deployment script",
+          "Environment-specific configurations",
+          "Basic health checks"
+        ],
+        "must_not_implement": [
+          "Multi-environment deployments",
+          "Rollback automation",
+          "Advanced testing pipelines"
+        ],
+        "out_of_scope_check": "BLOCK if implementing multi-environment or rollback features"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://docs.github.com/en/actions",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://developers.cloudflare.com/workers/wrangler/commands/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "actions/checkout": "v4",
+          "actions/setup-node": "v4"
+        },
+        "forbidden_patterns": ["complex workflows", "unstable actions"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "GitHub Actions syntax",
+          "Wrangler deployment patterns",
+          "CI/CD best practices"
+        ],
+        "forbidden_assumptions": [
+          "No assumed repository structure",
+          "No guessed deployment frequency"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic CI/CD pipeline",
+        "refer_to_other_tasks": {
+          "workers_setup": "T-DEPLOY-01",
+          "monitoring": "T-DEPLOY-04"
+        },
+        "max_file_changes": 5,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M4",
+        "milestone_name": "Production Readiness",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 4
+      }
+    },
+    {
+      "id": "T-DEPLOY-04",
+      "title": "Monitoring and health checks",
+      "type": "implementation",
+      "prd_traceability": {
+        "feature_id": "F007",
+        "prd_lines": [658, 671],
+        "original_requirement": "Production monitoring and health checks"
+      },
+      "scope_boundaries": {
+        "must_implement": [
+          "Health check endpoints",
+          "Basic logging configuration",
+          "Error tracking setup",
+          "Performance monitoring",
+          "Uptime monitoring configuration"
+        ],
+        "must_not_implement": [
+          "Advanced analytics",
+          "Custom dashboards",
+          "Alerting automation"
+        ],
+        "out_of_scope_check": "BLOCK if implementing advanced analytics or alerting"
+      },
+      "documentation_context": {
+        "primary_docs": [
+          {
+            "url": "https://developers.cloudflare.com/analytics/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          },
+          {
+            "url": "https://developers.cloudflare.com/workers/observability/",
+            "version": "latest",
+            "last_verified": "2025-01-12"
+          }
+        ],
+        "version_locks": {
+          "cloudflare analytics": "built-in"
+        },
+        "forbidden_patterns": ["complex monitoring setups", "custom metrics"]
+      },
+      "hallucination_guards": {
+        "verify_before_use": [
+          "Cloudflare monitoring features",
+          "Health check patterns",
+          "Logging best practices"
+        ],
+        "forbidden_assumptions": [
+          "No assumed traffic patterns",
+          "No guessed performance requirements"
+        ]
+      },
+      "context_drift_prevention": {
+        "task_boundaries": "This task ONLY implements basic monitoring",
+        "refer_to_other_tasks": {
+          "cicd_pipeline": "T-DEPLOY-03",
+          "workers_setup": "T-DEPLOY-01"
+        },
+        "max_file_changes": 4,
+        "if_exceeds": "STOP and verify scope"
+      },
+      "milestone_metadata": {
+        "milestone_id": "M4",
+        "milestone_name": "Production Readiness",
+        "is_milestone_critical": true,
+        "can_defer": false,
+        "milestone_position": 4
+      }
+    },
+    {
+      "id": "T-VAL-1",
+      "title": "Validate Milestone 1: Container Infrastructure Foundation",
+      "type": "validation",
+      "milestone_id": "M1",
+      "validation_steps": [
+        "Run docker-compose up -d",
+        "Execute smoke tests against each container",
+        "Verify service health endpoints",
+        "Test container-to-container communication",
+        "Generate status report",
+        "PAUSE for human review"
+      ],
+      "success_criteria": {
+        "app_launches": false,
+        "containers_running": true,
+        "no_container_errors": true,
+        "services_healthy": ["postgres", "redis", "chromadb", "backend"],
+        "container_communication": true
+      },
+      "rollback_point": true
+    },
+    {
+      "id": "T-VAL-2",
+      "title": "Validate Milestone 2: Core Search API",
+      "type": "validation",
+      "milestone_id": "M2",
+      "validation_steps": [
+        "Start complete application stack",
+        "Execute API endpoint tests",
+        "Verify MCP tool integration",
+        "Test search functionality end-to-end",
+        "Validate database operations",
+        "Generate status report",
+        "PAUSE for human review"
+      ],
+      "success_criteria": {
+        "app_launches": true,
+        "api_responding": true,
+        "mcp_tools_working": true,
+        "search_functional": true,
+        "database_operations": true,
+        "no_critical_errors": true
+      },
+      "rollback_point": true
+    },
+    {
+      "id": "T-VAL-3",
+      "title": "Validate Milestone 3: User Interface",
+      "type": "validation",
+      "milestone_id": "M3",
+      "validation_steps": [
+        "Run full stack application",
+        "Execute frontend build process",
+        "Test search interface functionality",
+        "Verify API integration from frontend",
+        "Test responsive design",
+        "Generate status report",
+        "PAUSE for human review"
+      ],
+      "success_criteria": {
+        "app_launches": true,
+        "frontend_builds": true,
+        "search_ui_working": true,
+        "api_integration": true,
+        "responsive_design": true,
+        "ui_accessible": true
+      },
+      "rollback_point": true
+    },
+    {
+      "id": "T-VAL-4",
+      "title": "Validate Milestone 4: Production Readiness",
+      "type": "validation",
+      "milestone_id": "M4",
+      "validation_steps": [
+        "Deploy to Cloudflare Workers",
+        "Execute production health checks",
+        "Verify D1 database operations",
+        "Test monitoring and logging",
+        "Validate CI/CD pipeline",
+        "Generate final deployment report",
+        "PAUSE for human review"
+      ],
+      "success_criteria": {
+        "production_deployed": true,
+        "workers_running": true,
+        "d1_operational": true,
+        "monitoring_active": true,
+        "cicd_functional": true,
+        "all_services_healthy": true
+      },
+      "rollback_point": true
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Container Infrastructure Foundation",
+      "description": "Setup Docker development environment and Cloudflare Containers for MCP services",
+      "tasks": ["T-CONTAINER-01", "T-CONTAINER-02", "T-CONTAINER-03", "T-CONTAINER-04"],
+      "launch_ready": false,
+      "validation_criteria": {
+        "container_services_running": true,
+        "docker_environment_configured": true,
+        "cloudflare_containers_deployed": false
+      },
+      "human_review_required": true,
+      "rollback_point": true
+    },
+    {
+      "id": "M2",
+      "name": "Core Search API",
+      "description": "Implement backend API gateway with MCP integration and search functionality",
+      "tasks": ["T-API-01", "T-API-02", "T-API-03", "T-API-04", "T-API-05"],
+      "launch_ready": false,
+      "validation_criteria": {
+        "api_gateway_functional": true,
+        "mcp_tools_working": true,
+        "search_operational": true,
+        "database_layer_ready": true
+      },
+      "human_review_required": true,
+      "rollback_point": true
+    },
+    {
+      "id": "M3",
+      "name": "User Interface",
+      "description": "Build React frontend with search interface and API integration",
+      "tasks": ["T-UI-01", "T-UI-02", "T-UI-03", "T-UI-04"],
+      "launch_ready": true,
+      "validation_criteria": {
+        "react_app_functional": true,
+        "search_interface_working": true,
+        "api_integration_complete": true,
+        "responsive_design_ready": true
+      },
+      "human_review_required": true,
+      "rollback_point": true
+    },
+    {
+      "id": "M4",
+      "name": "Production Readiness",
+      "description": "Deploy to Cloudflare Workers production with monitoring and CI/CD",
+      "tasks": ["T-DEPLOY-01", "T-DEPLOY-02", "T-DEPLOY-03", "T-DEPLOY-04"],
+      "launch_ready": true,
+      "validation_criteria": {
+        "production_deployed": true,
+        "monitoring_active": true,
+        "cicd_functional": true,
+        "health_checks_passing": true
+      },
+      "human_review_required": true,
+      "rollback_point": true
+    }
+  ],
+  "milestone_strategy": {
+    "max_tasks_per_milestone": 5,
+    "min_tasks_per_milestone": 3,
+    "validation_frequency": "every_milestone",
+    "human_review_points": ["M1", "M2", "M3", "M4"],
+    "rollback_strategy": "each_milestone_rollback_point"
+  },
+  "scope_enforcement": {
+    "max_tasks_per_feature": 3,
+    "total_tasks": 21,
+    "complexity_score": "medium",
+    "anti_creep_rules": [
+      "No additional features without PRD reference",
+      "Max 3 files per task unless explicitly approved",
+      "Each task must have PRD line number traceability",
+      "No custom implementations when external services available"
+    ]
+  }
+}

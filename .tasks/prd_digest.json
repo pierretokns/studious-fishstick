@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "today_iso": "2025-01-12",
+  "prd_source": {
+    "filename": "2025-01-12-containerized-medical-platform.md",
+    "hash": "sha256:placeholder_hash",
+    "total_lines": 2740
+  },
+  "mvp_features": [
+    {
+      "id": "F001",
+      "name": "Cloudflare Containers for MCP Services",
+      "prd_lines": [172, 478],
+      "original_text": "Replace 9/10 of our current MCP tools with battle-tested implementation: healthcare-mcp, academic-search-mcp, mercmedpub as Cloudflare Containers",
+      "why_mvp": "Eliminates self-hosting burden, fixes MCP tool reliability issues, provides zero-infrastructure scaling"
+    },
+    {
+      "id": "F002",
+      "name": "Docker Development Environment",
+      "prd_lines": [672, 881],
+      "original_text": "Docker Compose configuration with PostgreSQL, Redis, ChromaDB for local development",
+      "why_mvp": "Bridges development-production gap, enables local debugging and testing"
+    },
+    {
+      "id": "F003",
+      "name": "Backend API Gateway",
+      "prd_lines": [882, 1030],
+      "original_text": "Express.js API gateway with CORS, request validation, error handling",
+      "why_mvp": "Abstracts MCP service complexity, provides unified API interface"
+    },
+    {
+      "id": "F004",
+      "name": "React Frontend Interface",
+      "prd_lines": [1400, 2047],
+      "original_text": "React + TypeScript frontend with search interface, results visualization, paper management",
+      "why_mvp": "Solves missing user interface problem, provides user-friendly access to backend"
+    },
+    {
+      "id": "F005",
+      "name": "MCP Tools Reliability Fixes",
+      "prd_lines": [1031, 1399],
+      "original_text": "Fix PubMed API key issues, parameter parsing bugs, implement proper rate limiting",
+      "why_mvp": "Addresses core MCP tool failures that block platform functionality"
+    },
+    {
+      "id": "F006",
+      "name": "Database Layer with D1/PostgreSQL",
+      "prd_lines": [804, 881],
+      "original_text": "PostgreSQL for development, D1 for production, storing papers, users, search history",
+      "why_mvp": "Enables data persistence and search functionality across environments"
+    },
+    {
+      "id": "F007",
+      "name": "Production Deployment Pipeline",
+      "prd_lines": [480, 671],
+      "original_text": "Cloudflare Workers + Containers deployment with automated scripts",
+      "why_mvp": "Solves deployment complexity, enables rapid production deployment"
+    }
+  ],
+  "protection_metrics": {
+    "features_deferred": 3,
+    "scope_reduction": 30,
+    "documentation_age": {
+      "avg_days": 0,
+      "oldest_days": 0,
+      "needs_refresh": []
+    }
+  }
+}
